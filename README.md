@@ -1,5 +1,8 @@
 # tess-variable-classification
 
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0007--2544--3632-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0007-2544-3632)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 Photometric re-classification of ambiguous variable-star candidates using public
 TESS light curves.
 
