@@ -30,6 +30,32 @@ maximum of a smoothed curve. This matters when a strong alias sits near a real
 peak — the alias structure is reported in `top_peaks` rather than silently
 discarded.
 
+### 2a. The half-period alias
+
+A curve with two minima per orbital cycle is equally well described by a single
+minimum at twice the frequency, so a periodogram frequently reports an
+eclipsing binary at half its true orbital period. Our synthetic test made this
+concrete: the dominant peak sat at 2*f0 with power 500, while the power at f0
+itself was 6 — a power-ratio test at f0/2 would therefore have been useless,
+and our first implementation of one failed exactly that way.
+
+The implemented test is geometric instead. Fold the light curve at both the
+candidate period and twice that period, then compare the eclipses:
+
+- at the **short** period the two dips fold onto each other, so the secondary
+  minimum at phase 0.5 largely disappears;
+- at the **long** period the secondary minimum reappears at phase 0.5 with a
+  depth comparable to the primary.
+
+The doubled period is adopted only when the secondary/primary ratio roughly
+**doubles** as well. That contrast is what separates a genuine eclipsing system
+from a multi-periodic pulsator, which shows a comparable ratio at both periods
+and would otherwise be wrongly doubled. Both measured ratios are written into
+the provenance record, so a reader can see why the decision was made.
+
+**Known limitation:** the test uses a fixed 0.1 phase window around each
+minimum, which biases against very long-period systems with narrow eclipses.
+
 ## 3. Classification criteria
 
 Provisional thresholds, to be calibrated in Month 1:
