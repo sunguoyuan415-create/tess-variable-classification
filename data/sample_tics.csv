@@ -1,0 +1,7 @@
+tic_id,sector,baseline_label,notes
+261136679,1,VAR,example target; baseline label copied from catalogue at selection time
+149603524,1,VAR,example target
+470710327,2,candidate variable,example target
+# The production sample of ~300 ambiguous-flag TIC entries is assembled in Month 1
+# and is not committed here; only this illustrative header is versioned so the
+# expected schema is explicit.

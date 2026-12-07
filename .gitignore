@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Pipeline outputs
+results/
+data/raw/
+*.fits
+*.lc
+
+# OS
+.DS_Store
